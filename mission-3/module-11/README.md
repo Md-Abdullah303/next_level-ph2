@@ -1,4 +1,4 @@
-## 11-1: Database: Data vs Information
+# 11-1: Database: Data vs Information
 
 DBMS -> Database Management System
 
@@ -15,7 +15,7 @@ What is Information?
 > Processed and organized data :
 > Information is knowledge, facts, or details about something that help reduce uncertainty or answer a question
 
-## 11-2: Why File System Fail
+# 11-2: Why File System Fail
 
 এখন একটা কথা মাথায় আস্তে পারে যে আমরা তো আমাদের ফাইল এই data রাখতে পারি, তাইলে এই DBMS এর দরকার কি? কারন এখন এই সিস্টেম ব্যাবহার হয় নাই আগে এক সময়ে হইত কিন্তু এখন হয় না, তার কিছু কারনঃ
 
@@ -43,8 +43,22 @@ File system এর কিছু drawbacks
 এই সময়েই আমাদের DBMS আসে।
 আমরা DBMS কে কোণও ডাঁটা রাখতে দিলে এখন DBMS সিও তার ভেতরে HDD আসে সেখানে ফোল্ডার আকারেই রাখে । কিন্তু ফাইল সিস্টেম এর মতন আমরা Data Redundency, Inconsistency, No Concurrency এই সব জামেলা পহাতে হয় না এই সব DBMS দেখে।যা আমাদের কাজকে অনেক দ্রুত করে ফেলে।
 
-### Populer Database
+Populer Database:
 
 - Relational/RDBMS => MySQL, PostgreSQL, SQLite, SQL Server
 - Document => MongoDB, DynamoDB
 - Key-Value => Redis
+
+# 11-3: Types Of Database Models
+
+যখন Databse Models আসা সুরু করে সরাসরি Relational Model আসে নাই , এর বদলি নিম্নে এসেছেঃ
+
+1. Hierarchical
+2. Network
+3. Relational
+4. Document
+5. key-Value
+
+- Hierarchical Model ভালই ছিলও কিন্তু এখানে আমরা tree like structure এ draw করতাম, কিন্তু এখানে একটা node multiple parant হতে পারে না। যা একটা বড় সমস্যা যা সমাধান হিসেবে আসে Network Model
+- Network Model আগের সমস্যা সমাধান করলেও এরও কিছু সমস্যা ছিলও। ডাঁটা খুজা আনেক কঠিন , schema desing করা জটিল, standard rules ছিলও না। পরে এই সব সমস্যা সমাধান করতে ছলে আসে Relational model .
+- Relational Model : এখানে আমরা ডাঁটা গুলো টেবিল আকারে রাখতে পারতাম। যার কারনে ডাঁটা খুজা করা আনেক সজা হইয়া গেসে। আরেক্তা কথা যে আমরা Hierarchical Model এ tree like structure এ relation করতাম কিন্তু এখন আমরা Key দিয়ে ralation করি। এবং এই key দিয়ে আমরা খুব সহজেই ডাঁটা খুজে আনতে পারি, যা আমরা আগে পারতাম না।
