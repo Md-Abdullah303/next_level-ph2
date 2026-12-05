@@ -80,7 +80,7 @@ Some thing that you must remember :
 - `Cardinality`: কোণও টেবিল এ মোট record সংখাকে Cardinality বলে।
 - `Degree`: কোণও টেবিল এ মোট attribute সংখাকে Degree বলে।
 
-# (11-5 - 11-7): Keys In Database
+# (11-5 - 11-8): Keys In Database
 
 Now key is important?
 
@@ -129,3 +129,36 @@ Note: Proper subset হওয়ার জন্য মেইন সেটের �
   > A simple key is a candidate key that consists of one attributes to uniquely identify a record in a table <br> অর্থাৎ যেই key তে ১ টি filed থাকে তাকেই simple key বলে।
 
 - Foreign key
+  > A foreign key is an attribute in one table that refers to the primary key of another table.অর্থাৎ কোণও টেবিলের Primary key অন্য টেবিলে বসে একটি Relation make করে তখন তাকে Foreign Key বলে।
+
+# 11-9: The Database Design Process, Step By Step
+
+SDLC - Sofware Development Life Cycle
+
+|     Step      |                    Ki korbo                     |
+| :-----------: | :---------------------------------------------: |
+|    Planing    | Market কোণও Need আসে কিনা, Etc more information |
+|   Analysis    |       Competitor, Better Offer, Rish, PRD       |
+| System Design |   কি use করবা? Forntend, Backend & Databse এ    |
+|   Building    |        now we start to make application         |
+|    Testing    |        Subcontinent-এ আনেকেই উপেক্ষা করে        |
+|  Deployment   |                   Diploy kora                   |
+
+Core idea to make a Database Schema
+
+|     Step      |                   Ki korbo                    |
+| :-----------: | :-------------------------------------------: |
+|   Entities    | যেই যেই বিষয়ের জন্য টেবিল make করা লাগতে পারে |
+|  Attributes   |    Determining Attributes for each entity     |
+| Relationships | Multiple table ar make relationship make kora |
+| Many to Many  |    many to many relationship ke avoid kora    |
+
+`Relationship Cardinality`: is the rule that defines how many instances of one entity can be associated with instances of another entity (instance = row)
+
+there are my types of Relationship Cardinality like :
+
+- one to one
+- one to many
+- many to one
+- many to many
+  For making entity relationship diagram we use https://www.drawio.com
