@@ -161,4 +161,7 @@ there are my types of Relationship Cardinality like :
 - one to many
 - many to one
 - many to many
-  For making entity relationship diagram we use https://www.drawio.com
+
+`ER Daigram`: an ER daigram is a diagram that shows entities and their attributes and the relationships between them (attribute = column)
+
+For making entity relationship diagram we use https://www.drawio.com
