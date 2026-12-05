@@ -45,9 +45,15 @@ File system এর কিছু drawbacks
 
 Populer Database:
 
+|     Database Type      |                                                                                                                                                                                                                                                                                                                                        Popular Databases                                                                                                                                                                                                                                                                                                                                        |
+| :--------------------: | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
+| **Relational / RDBMS** | <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mysql/mysql-original.svg" width="22" height="22" align="center"/> MySQL &nbsp;•&nbsp; <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/postgresql/postgresql-original.svg" width="22" height="22" align="center"/> PostgreSQL &nbsp;•&nbsp; <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/sqlite/sqlite-original.svg" width="22" height="22" align="center"/> SQLite &nbsp;•&nbsp; <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/microsoftsqlserver/microsoftsqlserver-plain.svg" width="22" height="22" align="center"/> SQL Server |
+|      **Document**      |                                                                                                                                                                                <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mongodb/mongodb-original.svg" width="22" height="22" align="center"/> MongoDB &nbsp;•&nbsp; <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/dynamodb/dynamodb-original.svg" width="22" height="22" align="center"/> DynamoDB                                                                                                                                                                                 |
+|     **Key-Value**      |                                                                                                                                                                                                                                                                        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/redis/redis-original.svg" width="22" height="22" align="center"/> Redis                                                                                                                                                                                                                                                                        |
+
 - Relational/RDBMS => MySQL, PostgreSQL, SQLite, SQL Server
-- Document => MongoDB, DynamoDB
-- Key-Value => Redis
+- =>
+- =>
 
 # 11-3: Types Of Database Models
 
@@ -73,3 +79,43 @@ Some thing that you must remember :
 - row = tuple = record
 - `Cardinality`: কোণও টেবিল এ মোট record সংখাকে Cardinality বলে।
 - `Degree`: কোণও টেবিল এ মোট attribute সংখাকে Degree বলে।
+
+# (11-5 - 11-6): Keys In Database
+
+Now key is important?
+
+DB এর নির্দিষ্ট কোণও row কে update করার জন্য key খুবই গুরুত্বপূর্ণ।
+
+এখন আমরা কোণও ডাঁটা আনতে গেলে আমাদের একটা uniqe key লাগবে। এখন এটা single field ও হতে পারে multiple field নিয়েও করতে পারি।
+
+What is key : A key in a relational database is a field or a combination of fields that uniquely identifies a record in a table.
+
+For exemple এর জন্য নিচের টেবিলগুলো ব্যাবহার করবঃ
+
+| u_id |   name   |       email       | gender | age |
+| :--: | :------: | :---------------: | :----: | :-: |
+|  1   |  Arish   |  arish@gmail.com  |  male  | 15  |
+|  2   | Nuruddin |  nour@gmail.com   |  male  | 25  |
+|  3   |  Payel   | payel24@gmail.com | female | 32  |
+|  4   |  Hassan  | hassan@gmail.com  |  male  | 30  |
+|  5   |  Payel   |  payel@gmail.com  |  male  | 45  |
+|  6   |  Shifa   |  shifa@gmail.com  | female | 65  |
+
+types of key:
+
+- Super key
+
+  > Attribute or set of attributes by which we can identify each row uniquely. কোণও টেবিল থেকে কোণও ডাঁটা আনার জন্য আমাদের একটা unique key দিয়া আনা হয়, এখন এটা আমারা single filed use `{u_id}` করতে পারে বা multiple filed ব্যাবহার করতে পারি `{u_id,name}, {name, email}, {u_id,email}`
+
+- Candidate Key
+  > Candidate key = super key whose proper subset is not a super key .<br> Now what is proper subset ?<br> Ans : A={1,2,3} ar proper subset holo ata diya ki ki set make korte parbo like {1}, {2}, {3}, {1,2}, {1,3}, {2,3}, {1,2,3}, {} এই সব হইতাসে main সেট এর সাব সেট। কিন্তু এখানে জেই সাব সেট মেইন সেট এর মতন দেখেতে ।<br> যেমনঃ A={1,2,3} => {1}, {2}, {3}, {1,2}, {1,3}, {2,3}, {1,2,3}, {} এখানে ১,২,৩ এরও একটা সেট এটা বাদ দিয়া বাকি সব হলও মেইন সেটের proper subset. <br>তাই বলা হয় সব সাব সেট প্রপার সেট না, কিন্তু সব প্রপার সেট = সাব সেট। <br> কোণও key কে ভাংলে আর কোণও সেট পাওয়া যাবে না তখন তাকে Candidate key = minimal super key আবার এই key থেকেই praimary key হিসাবে ব্যাবহার করা হবে।
+
+Note: Proper subset হওয়ার জন্য মেইন সেটের থেকে একটা হলেও মান কম হতে হবে।
+
+- Primary key
+
+  >
+
+- Alternate Key
+- Composite key
+- Foreign key
