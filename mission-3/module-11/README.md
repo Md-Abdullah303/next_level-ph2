@@ -62,3 +62,14 @@ Populer Database:
 - Hierarchical Model ভালই ছিলও কিন্তু এখানে আমরা tree like structure এ draw করতাম, কিন্তু এখানে একটা node multiple parant হতে পারে না। যা একটা বড় সমস্যা যা সমাধান হিসেবে আসে Network Model
 - Network Model আগের সমস্যা সমাধান করলেও এরও কিছু সমস্যা ছিলও। ডাঁটা খুজা আনেক কঠিন , schema desing করা জটিল, standard rules ছিলও না। পরে এই সব সমস্যা সমাধান করতে ছলে আসে Relational model .
 - Relational Model : এখানে আমরা ডাঁটা গুলো টেবিল আকারে রাখতে পারতাম। যার কারনে ডাঁটা খুজা করা আনেক সজা হইয়া গেসে। আরেক্তা কথা যে আমরা Hierarchical Model এ tree like structure এ relation করতাম কিন্তু এখন আমরা Key দিয়ে ralation করি। এবং এই key দিয়ে আমরা খুব সহজেই ডাঁটা খুজে আনতে পারি, যা আমরা আগে পারতাম না।
+
+# 11-4: The Anatomy Of A Table (Relation)
+
+Some thing that you must remember :
+
+- table = relation = entity
+- colume = attribute
+  > attribute এর ওপর আমরা সর্ত যোগ করে দিতে পারি। এটাকে Single Domain / Constraint ও বলে
+- row = tuple = record
+- `Cardinality`: কোণও টেবিল এ মোট record সংখাকে Cardinality বলে।
+- `Degree`: কোণও টেবিল এ মোট attribute সংখাকে Degree বলে।
