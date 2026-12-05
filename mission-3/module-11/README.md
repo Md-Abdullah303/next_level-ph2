@@ -80,7 +80,7 @@ Some thing that you must remember :
 - `Cardinality`: কোণও টেবিল এ মোট record সংখাকে Cardinality বলে।
 - `Degree`: কোণও টেবিল এ মোট attribute সংখাকে Degree বলে।
 
-# (11-5 - 11-6): Keys In Database
+# (11-5 - 11-7): Keys In Database
 
 Now key is important?
 
@@ -114,8 +114,18 @@ Note: Proper subset হওয়ার জন্য মেইন সেটের �
 
 - Primary key
 
-  >
+  > One key is chosen as the primary key for the table. The primary key is a spacific candidate key thate is selected as the main indentifier for the record in that table. <br> Primary key should be : unique, not null, stable
 
 - Alternate Key
+
+  > Candidate keys which were not chosen as primary key. <br> অর্থাৎ জেই key candidate key theke primary key hoite pare nai take alternate key bole.
+
 - Composite key
+
+  > A composite key is a candidate key that consists of two or more attributes together to uniquely identify a record in a table <br> অর্থাৎ যেই key তে multiple filed থাকে তাকেই Coposite key বলে।
+
+- Simple key
+
+  > A simple key is a candidate key that consists of one attributes to uniquely identify a record in a table <br> অর্থাৎ যেই key তে ১ টি filed থাকে তাকেই simple key বলে।
+
 - Foreign key
