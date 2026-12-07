@@ -326,3 +326,9 @@ Normal Form কে ৪ ভাগে ভাগ করা যায় ঃ ONF, 1NF, 
 এই সমস্যা সমাধানের জন্য আমরা নতুন(enrollment) টেবিল নিয়া আসলাম। Partial Dependency and Transitive Dependency মুক্ত করতে পারি। এই মাজের টেবিল কে brige table or `Junction Table` বলা হয়। এখন আগে আমাদের টেবিল এর মাজে মেনি টু মেনি relationship silo but now এখানে student table এর সাথে enrollment সাথে সম্পরক হলও one to many এবং enrollment এর সাথে coures এর সাথে many to one হইসে এবং আমাদের সমস্যা সেশ হইলো।
 
 ![alt text](image-1.png)
+
+# 12-7: Updating The ER Diagram With A Junction
+
+আগের knowleg দিয়ে আমাদের student, course and instructor ar table টা থিক করি ঃ
+
+![alt text](image-2.png)
