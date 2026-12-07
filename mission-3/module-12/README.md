@@ -74,3 +74,255 @@ Normal Form কে ৪ ভাগে ভাগ করা যায় ঃ ONF, 1NF, 
 
 - 3NF: If any table follows this rule is called 3NF
   > Table should me must be in 2NF.<br> Must not contain transitive dependency : আমরা আগে Functional Dependency সম্পর্কে বুজতে পারসি X determain Y এখন আবার Y determain Z করে তখন X also indirectly determain Z এখানে X and Z এর dependency স্পম্পরকে Transitive Dependency বলে। আবার অন্য ভাবে বলা যায়, টেবিল এ non-key এর মাজে Functional Dependency হইলে আমরা বুজতে পারি যে এই টেবিল এ Transitive Dependency আসে।
+
+# 12-6: Resolving Many-to-Many Relationship
+
+![alt text](image.png)
+এখানে আমরা দেখতে পারি যে আমাদের ওপরে ER Daigrame student and course entity ar vetor many to many ralationship seta amra thik korbo to ai student and course ke table akare nile arokom hobe :
+
+<table>
+  <tr>
+    <td valign="top">
+      <table>
+        <thead>
+          <tr>
+            <th align="center">s_id</th>
+            <th align="center">name</th>
+            <th align="center">course_ids</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td align="center">101</td>
+            <td align="center">John</td>
+            <td align="center">1,2</td>
+          </tr>
+          <tr>
+            <td align="center">102</td>
+            <td align="center">Emily</td>
+            <td align="center">2</td>
+          </tr>
+          <tr>
+            <td align="center">103</td>
+            <td align="center">Sarah</td>
+            <td align="center">1,3</td>
+          </tr>
+        </tbody>
+      </table>
+    </td>
+    <td valign="top">
+      <table>
+        <thead>
+          <tr>
+            <th align="center">c_id</th>
+            <th align="center">c_name</th>
+            <th align="center">s_ids</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td align="center">1</td>
+            <td align="center">math</td>
+            <td align="center">101,103</td>
+          </tr>
+          <tr>
+            <td align="center">2</td>
+            <td align="center">science</td>
+            <td align="center">101,102</td>
+          </tr>
+          <tr>
+            <td align="center">3</td>
+            <td align="center">history</td>
+            <td align="center">103</td>
+          </tr>
+        </tbody>
+      </table>
+    </td>
+  </tr>
+</table>
+
+এখন এখানে আমরা দেখতে পারলাম যে আমাদের ডাটাতে atomic value নেই এখন আমরা এই সমস্যা থিক করার জন্য টেবিল কে এম্নে লেখতে পারি ঃ
+
+<table>
+  <tr>
+    <td valign="top">
+      <table>
+        <thead>
+          <tr>
+            <th align="center">s_id</th>
+            <th align="center">name</th>
+            <th align="center">course_ids</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td align="center">101</td>
+            <td align="center">John</td>
+            <td align="center">1</td>
+          </tr>
+          <tr>
+            <td align="center">101</td>
+            <td align="center">John</td>
+            <td align="center">2</td>
+          </tr>
+          <tr>
+            <td align="center">102</td>
+            <td align="center">Emily</td>
+            <td align="center">2</td>
+          </tr>
+          <tr>
+            <td align="center">103</td>
+            <td align="center">Sarah</td>
+            <td align="center">1</td>
+          </tr>
+           <tr>
+            <td align="center">103</td>
+            <td align="center">Sarah</td>
+            <td align="center">3</td>
+          </tr>
+        </tbody>
+      </table>
+    </td>
+    <td valign="top">
+      <table>
+        <thead>
+          <tr>
+            <th align="center">c_id</th>
+            <th align="center">c_name</th>
+            <th align="center">s_ids</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td align="center">1</td>
+            <td align="center">math</td>
+            <td align="center">101</td>
+          </tr>
+           <tr>
+            <td align="center">1</td>
+            <td align="center">math</td>
+            <td align="center">103</td>
+          </tr>
+          <tr>
+            <td align="center">2</td>
+            <td align="center">science</td>
+            <td align="center">101/td>
+          </tr>
+           <tr>
+            <td align="center">2</td>
+            <td align="center">science</td>
+            <td align="center">102</td>
+          </tr>
+          <tr>
+            <td align="center">3</td>
+            <td align="center">history</td>
+            <td align="center">103</td>
+          </tr>
+        </tbody>
+      </table>
+    </td>
+  </tr>
+</table>
+
+এখানে আবার আমাদের primary key হারিয়ে গেলো, এখন আমরা id and c_id use করতে পারব না তাই আমরা primary key হিসাবে {id,c_id}, {c_id,s_id} এই সেট use korte pari একটা ডাঁটা নিয়া আসার জন্য। কিন্তু এখানে আবার student and course ar id and c_id ar sathe name এর সাথে Functional Dependency আসে। যা একটা সমস্যা জা আমাদের টেবিল এ থাকতে পারবে না এটাকে Partial Dependency বলে।
+
+তাই আমরা এই disign কেই বাদ দিয়ে new design করার try kori
+
+| id  | name  | c_id1 | c_id2 | c_id3 |
+| :-: | :---: | :---: | :---: | ----- |
+| 101 | John  |   1   |   2   |       |
+| 102 | Emily |       |   2   |       |
+| 103 | Sarah |   1   |       | 3     |
+
+এই টেবিল দেখলেই আমরা বুজতে পারি এটা থিক এ না , কারন এখানে আনেক ফাকা ঘর আসে, যা null value store করে। তাই এটা সুরুতেই বাদ দিতে হবে নাইলে এটা future এ update করলেও সমস্যা হবে।
+
+তাই এখন আমরা এই ২ টা টেবিল এর ভেতর many to many relationship ta thik korbo :
+
+<table>
+  <tr>
+    <td valign="top">
+      <table>
+        <thead>
+          <tr>
+            <th align="center">s_id</th>
+            <th align="center">name</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td align="center">101</td>
+            <td align="center">John</td>
+          </tr>
+          <tr>
+            <td align="center">102</td>
+            <td align="center">Emily</td>
+          </tr>
+          <tr>
+            <td align="center">103</td>
+            <td align="center">Sarah</td>
+          </tr>
+        </tbody>
+      </table>
+    </td>
+     <td valign="top">
+      <table>
+        <thead>
+          <tr>
+            <th align="center">s_id</th>
+            <th align="center">c_id</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td align="center">101</td>
+            <td align="center">1</td>
+          </tr>
+          <tr>
+            <td align="center">101</td>
+            <td align="center">2</td>
+          </tr>
+          <tr>
+            <td align="center">102</td>
+            <td align="center">2</td>
+          </tr>
+          <tr>
+            <td align="center">103</td>
+            <td align="center">1</td>
+          </tr>
+           <tr>
+            <td align="center">103</td>
+            <td align="center">3</td>
+          </tr>
+        </tbody>
+      </table>
+    </td>
+    <td valign="top">
+      <table>
+        <thead>
+          <tr>
+            <th align="center">c_id</th>
+            <th align="center">c_name</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td align="center">1</td>
+            <td align="center">math</td>
+          </tr>
+          <tr>
+            <td align="center">2</td>
+            <td align="center">science</td>
+          </tr>
+          <tr>
+            <td align="center">3</td>
+            <td align="center">history</td>
+          </tr>
+        </tbody>
+      </table>
+    </td>
+  </tr>
+</table>
+
+এই সমস্যা সমাধানের জন্য আমরা নতুন(enrollment) টেবিল নিয়া আসলাম। Partial Dependency and Transitive Dependency মুক্ত করতে পারি। এই মাজের টেবিল কে brige table or `Junction Table` বলা হয়। এখন আগে আমাদের টেবিল এর মাজে মেনি টু মেনি relationship silo but now এখানে student table এর সাথে enrollment সাথে সম্পরক হলও one to many এবং enrollment এর সাথে coures এর সাথে many to one হইসে এবং আমাদের সমস্যা সেশ হইলো।
+
+![alt text](image-1.png)
