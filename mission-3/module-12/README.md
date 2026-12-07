@@ -26,7 +26,7 @@ Normalization কিভাবে কাজ করে? এটা বুজার 
 
 > Functional dependency is simple terms means that the value of one attribute (or set of attributes) uniquely determines the value of another attribute's in a table.<br> Functional dependency exists if for each value of X there is only one corresponding value of Y. (X-এর প্রত্যেকটা value --> Y-এর value একটাই)
 
-# 12-3: 1F Explained: First Normal Form WithAn Easy Example
+# (12-3 - 12-5): 1F Explained: First Normal Form WithAn Easy Example
 
 Normal Forms : set of rules applied to our database to reduce redundancy and avoid anomalies in data by organizing it properly
 
@@ -71,3 +71,6 @@ Normal Form কে ৪ ভাগে ভাগ করা যায় ঃ ONF, 1NF, 
 |  1   |  prof.smith  |
 |  2   | prof.johnson |
 |  3   |  prof.adams  |
+
+- 3NF: If any table follows this rule is called 3NF
+  > Table should me must be in 2NF.<br> Must not contain transitive dependency : আমরা আগে Functional Dependency সম্পর্কে বুজতে পারসি X determain Y এখন আবার Y determain Z করে তখন X also indirectly determain Z এখানে X and Z এর dependency স্পম্পরকে Transitive Dependency বলে। আবার অন্য ভাবে বলা যায়, টেবিল এ non-key এর মাজে Functional Dependency হইলে আমরা বুজতে পারি যে এই টেবিল এ Transitive Dependency আসে।
