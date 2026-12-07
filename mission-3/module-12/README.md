@@ -25,3 +25,17 @@ Normalization কিভাবে কাজ করে? এটা বুজার 
 ১। Functional Dependency
 
 > Functional dependency is simple terms means that the value of one attribute (or set of attributes) uniquely determines the value of another attribute's in a table.<br> Functional dependency exists if for each value of X there is only one corresponding value of Y. (X-এর প্রত্যেকটা value --> Y-এর value একটাই)
+
+# 12-3: 1F Explained: First Normal Form WithAn Easy Example
+
+Normal Forms : set of rules applied to our database to reduce redundancy and avoid anomalies in data by organizing it properly
+
+Normal Form কে ৪ ভাগে ভাগ করা যায় ঃ ONF, 1NF, 2NF, 3NF
+
+- ONF
+
+  > NF যদি 1NF না থাকে তাইলে সেটা 0NF এর ভেতর থাকে তখন তাকে সরাসরি 1NF নিয়ে জেতে হয়।
+
+- 1NF: If any table follows this rule is called 1NF
+
+> Atomic values : Table attribute do't by multiple value like : {house 23/A, Bashundhara, Dhaka} <br> Unique Column Names : table ar column নামে duplicate হইতে পারবে না। <br> Positional Dependency of Data : টেবিল এ কোণও ডাঁটা নিছের থেকে ওপরে নিলে টেবিল এর mining বা টেবিল এর row এর mining change হওয়া যাবে না। <br> Column shuld contain data that are of the same type : একটি column এ same type data store করতে হবে। <br> Determine Primary key : set a primary key from table
