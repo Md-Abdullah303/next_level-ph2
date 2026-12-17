@@ -332,3 +332,19 @@ Normal Form কে ৪ ভাগে ভাগ করা যায় ঃ ONF, 1NF, 
 আগের knowleg দিয়ে আমাদের student, course and instructor ar table টা থিক করি ঃ
 
 ![alt text](image-2.png)
+
+# 12-8: What is PostgreSQL?
+
+What is PostgreSQL?
+
+> The world's most advanced open-source relational database managment system
+
+Why use PostgreSQL?
+
+> Open source, scalability, Modern, Advanced data types, Acid compliance & indexing থাকার কারনে এটা এত জন্য প্রিয়।
+
+PostgreSQL install korar jonno amra jabo : https://www.postgresql.org
+
+# 12-10:
+
+command gulo lekhte hobe
