@@ -77,3 +77,37 @@ TEXT
 UUID-> UNIVERSALLY UNIQUE IDENTIFIRE
 
 > UUID (Universally Unique Identifier) হলো একটি ১২৮-বিটের (128-bit) ইউনিক বা অনন্য আইডি, যা ডাটাবেস বা সফটওয়্যার সিস্টেমে কোনো ডেটাকে (যেমন: ইউজার, অর্ডার, ট্রানজ্যাকশন) আলাদাভাবে শনাক্ত করতে ব্যবহৃত হয়।
+
+# 13-6: Create & Drop Databases and Tables
+
+```postgreSQL
+-- DATABASE CREATION & DELETION
+-- Create a new database
+create database school2;
+
+
+-- Delete (drop) a database completely
+drop database school2;
+
+
+-- TABLE CREATION
+-- Create a new Table
+create table students2 (
+  id serial,
+  name varchar(50),
+  age int,
+  isActive boolean,
+  dob date
+)
+
+
+-- TABLE DELETION & CLEARING
+-- Delete (drop) the table permanently
+drop table students;
+
+
+-- Drop + recreate if already exists (safe way)
+drop table if exists students;
+
+
+```
