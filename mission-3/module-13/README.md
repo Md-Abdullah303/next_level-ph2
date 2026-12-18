@@ -135,3 +135,44 @@ create table students (
 )
 
 ```
+
+# 13-8: Multiple Constraints & Inserting Data
+
+```postgreSQL
+
+-- Primary key (unique identifier)
+-- Not Null (must have a value)
+-- Unique (no duplicate values allowed)
+-- Check (condition must be true)
+-- Default (auto value if not given)
+-- Foreign Key (must exist in another table)
+
+create table students (
+  id serial,
+  username varchar(20) not null,
+  email varchar(100)  not null,
+  age smallint check (age>=18),
+  isActive boolean default true,
+  primary key(id),
+  unique(username, email)
+)
+
+-- drop table students
+
+  -- SINGLE ROW
+INSERT INTO students (username, email, age)
+VALUES ('abdullah', 'abdulllah@gmail.com', 23)
+
+
+-- MULTI ROW
+INSERT INTO students (username, email, age)
+VALUES ('abdullah', 'abdulllah@gmail.com', 23)
+VALUES ('abdullah2', 'abdulllah2@gmail.com', 23)
+VALUES ('abdullah3', 'abdulllah3@gmail.com', 23)
+
+-- WITHOUT COLUMN LIST
+INSERT INTO students VALUES ('abdullah', 'abdulllah@gmail.com', 23)
+
+
+
+```
