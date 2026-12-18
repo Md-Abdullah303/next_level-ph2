@@ -206,3 +206,38 @@ select first_name, course, age, grade, country from students2
 where (country = 'UK' or country = 'Bangladesh') and age = 20
 
 ```
+
+# 14-6: Comparison, BETWEEN & IN
+
+```postgreSQL
+-- comparison operators (==, ===, !==, <, >)
+-- select student older then 20
+
+select * from students2
+where age = 20
+
+
+select first_name, country from students2
+where country <> 'Bangladesh'
+
+-- select students whose age is between 20 and 22
+
+select * from students2
+where age between 20 and 22;
+
+-- select students from Bangladesh, India or Nepal
+
+select * from students2
+where country = 'Bangladesh' or country = 'India' or country = 'Nepal'
+
+---- short versioin
+
+select * from students2
+where country in ('Bangladesh', 'UK', 'India')
+
+
+-- select students enrolled in 'Physics', 'Mathematics', or 'Biology'
+
+select student_id as "id", first_name as "Frist Name", age, country, course from students2
+where course in ('Physics', 'Mathematics', 'Biology')
+```
