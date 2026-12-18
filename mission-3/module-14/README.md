@@ -94,3 +94,64 @@ drop constraint unique_employee_email;
 
 
 ```
+
+# 14-3: SELECT Basics: Sorting & Aliases
+
+```postgreSQL
+
+-- Create table
+create table students2 (
+  student_id serial primary key,
+  first_name varchar(50) not null,
+  last_name varchar(50) not null,
+  age int,
+  grade char(2),
+  course varchar(50),
+  email varchar(100) unique,
+  dob date,
+  blood_group varchar(5),
+  country varchar(50)
+);
+
+-- insert data
+
+INSERT INTO students2 (first_name, last_name, age, grade, course, email, dob, blood_group, country)
+VALUES
+  ('Imran', 'Khan', 21, 'A', 'English', 'imran.khan@example.com', '2005-08-09', 'A+', 'Bangladesh'),
+  ('Ayesha', 'Siddiqua', 20, 'A+', 'Computer Science', 'ayesha.s@example.com', '2006-03-14', 'B+', 'Bangladesh'),
+  ('Rafiq', 'Islam', 22, 'B+', 'Mathematics', 'rafiq.islam@example.com', '2004-11-22', 'O+', 'Bangladesh'),
+  ('Nusrat', 'Jahan', 19, 'A', 'Physics', 'nusrat.j@example.com', '2007-01-05', 'AB+', 'Bangladesh'),
+  ('Tanvir', 'Ahmed', 23, 'B', 'Economics', 'tanvir.a@example.com', '2003-07-19', 'O-', 'Bangladesh'),
+  ('Mehedi', 'Hasan', 21, 'A-', 'Electrical Eng', 'mehedi.h@example.com', '2005-05-30', 'A+', 'Bangladesh'),
+  ('Farhana', 'Yasmin', 20, 'A+', 'Biology', 'farhana.y@example.com', '2006-09-12', 'B-', 'Bangladesh'),
+  ('Sakib', 'Mahmud', 22, 'C+', 'History', 'sakib.m@example.com', '2004-02-28', 'O+', 'Bangladesh'),
+  ('Tahmina', 'Akter', 21, 'A', 'Chemistry', 'tahmina.a@example.com', '2005-12-03', 'A-', 'Bangladesh'),
+  ('Ariful', 'Haque', 24, 'B', 'Business Admin', 'ariful.h@example.com', '2002-06-17', 'B+', 'Bangladesh'),
+  ('Sadia', 'Afrin', 19, 'A+', 'Software Eng', 'sadia.a@example.com', '2007-04-21', 'AB-', 'Bangladesh'),
+  ('Kamrul', 'Islam', 23, 'B-', 'Geography', 'kamrul.i@example.com', '2003-10-08', 'O+', 'Bangladesh'),
+  ('Sumaiya', 'Rahman', 20, 'A', 'Sociology', 'sumaiya.r@example.com', '2006-07-25', 'A+', 'Bangladesh'),
+  ('Jahid', 'Hossain', 22, 'B+', 'Civil Eng', 'jahid.h@example.com', '2004-04-11', 'B+', 'Bangladesh'),
+  ('Mim', 'Chowdhury', 21, 'A-', 'Psychology', 'mim.c@example.com', '2005-09-02', 'O-', 'Bangladesh'),
+  ('Rashed', 'Karim', 20, 'C', 'Philosophy', 'rashed.k@example.com', '2006-01-30', 'AB+', 'Bangladesh'),
+  ('Lamia', 'Tabassum', 19, 'A+', 'Biochemistry', 'lamia.t@example.com', '2007-08-14', 'A+', 'Bangladesh'),
+  ('Naim', 'Uddin', 22, 'B', 'Finance', 'naim.u@example.com', '2004-12-27', 'B+', 'Bangladesh'),
+  ('Riya', 'Sultana', 21, 'A', 'Marketing', 'riya.s@example.com', '2005-03-06', 'O+', 'Bangladesh'),
+  ('Ashik', 'Miah', 23, 'B+', 'Data Science', 'ashik.m@example.com', '2003-05-15', 'A-', 'Bangladesh');
+
+
+-- using select
+
+select * from students2;
+select first_name, age from students2;
+
+
+-- column alias
+
+select first_name as "First Name", age as user_age from students2;
+
+
+-- sorting
+select first_name, blood_group, country, age from students2
+order by age asc
+
+```
