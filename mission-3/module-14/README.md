@@ -155,3 +155,54 @@ select first_name, blood_group, country, age from students2
 order by age asc
 
 ```
+
+# (14-4 to 14-5): Filtering With AND & OR
+
+```postgreSQL
+
+-- Distinct
+
+select distinct country from students2
+
+
+-- Filtering
+-- = Operator
+-- Select students from the USA
+
+select first_name, age, course, country from students2
+where country = 'USA'
+
+-- Select students with 'A' grade in Physics
+
+select * from students2
+where grade = 'A' and course = 'Physics'
+
+
+-- Select students with a specific blood group ('A+')
+
+select first_name, age, country, blood_group from students2
+where blood_group = 'A+'
+
+-- OR Operator
+-- Select students from the USA or from Australia
+select * from students2
+where country = 'Nepal' or country = 'Bangladesh'
+
+-- Select students with a grade of 'A' or 'B' in Math or Physics
+select first_name, course, grade, country from students2
+where (grade = 'A' or grade = 'B') and (course = 'Mathematics' or course = 'Physics')
+
+
+-- And operator
+-- select students from the UK  the age is 20
+
+
+select first_name, course, age, grade, country from students2
+where country = 'UK' and age = 21
+
+-- select students from the UK or from Bangladesh and  the age is 20
+
+select first_name, course, age, grade, country from students2
+where (country = 'UK' or country = 'Bangladesh') and age = 20
+
+```
