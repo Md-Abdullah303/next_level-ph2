@@ -111,3 +111,27 @@ drop table if exists students;
 
 
 ```
+
+# 13-7: Column Constraints
+
+# 13-7: Column Constraints
+
+|    Constraint     |                                             Meaning (অর্থ ও কাজ)                                             |             Example              |
+| :---------------: | :----------------------------------------------------------------------------------------------------------: | :------------------------------: |
+| **`PRIMARY KEY`** | টেবিলের প্রতিটি রো-কে (row) আলাদাভাবে শনাক্ত করে। এটি সবসময় ইউনিক (Unique) হয় এবং খালি (`NULL`) রাখা যায় না। |     `id SERIAL PRIMARY KEY`      |
+|  **`NOT NULL`**   |                   কলামটি খালি (`NULL`) রাখা যাবে না, অবশ্যই কোনো না কোনো ভ্যালু দিতে হবে।                    |   `name VARCHAR(50) NOT NULL`    |
+|   **`UNIQUE`**    |               কলামের সব ভ্যালু আলাদা (Unique) হতে হবে; একই ভ্যালু দুইবার ইনসার্ট করা যাবে না।                |   `email VARCHAR(100) UNIQUE`    |
+|    **`CHECK`**    |           ডেটা ইনসার্ট করার সময় নির্দিষ্ট কোনো শর্ত (Condition) যাচাই করে। শর্ত না মানলে এরর দেয়।            |   `age INT CHECK (age >= 18)`    |
+|   **`DEFAULT`**   |                  ইনসার্ট করার সময় কোনো ভ্যালু না দিলে অটোমেটিক একটি ডিফল্ট ভ্যালু বসে যায়।                   | `is_active BOOLEAN DEFAULT true` |
+
+```postgreSQL
+
+create table students (
+  id serial primary key,
+  username varchar(20) not null,
+  email varchar(100) unique not null,
+  age smallint check (age>=18),
+  isActive boolean default true
+)
+
+```
