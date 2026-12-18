@@ -176,3 +176,46 @@ INSERT INTO students VALUES ('abdullah', 'abdulllah@gmail.com', 23)
 
 
 ```
+
+# (13-9 - 13-10): Methods to Insert Data
+
+```postgreSQL
+
+-- Create a table
+create table person (
+  id serial primary key,
+  username varchar(50) unique,
+  email varchar(50) unique,
+  age int check (age >= 20),
+  isActive boolean default true
+)
+
+
+-- Single-row insert
+
+insert into
+  person (id, username, email, age)
+values
+  (2, 'kamal', 'kamal@gmail.com', 36)
+
+select * from person;
+
+
+  -- Multi-row insert
+insert into
+  person (username, email, age)
+values
+  ('jamal', 'jamal@gmail.com', 25),
+  ('tamal', 'tamal@gmail.com', 41),
+  ('samal', 'samal@gmail.com', 29);
+
+
+
+  -- Without column insert
+
+insert into
+  person
+values
+  (6, 'ridme', 'ridme@gmail.com', 22);
+
+```
