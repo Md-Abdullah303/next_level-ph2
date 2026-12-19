@@ -231,3 +231,26 @@ $$
 select delete_emp_id(1)
 
 ```
+
+# 16-10: Indexing Explained
+
+```SQL
+create table users (
+  id serial primary key,
+  user_name varchar(50) not null,
+  user_email varchar(50) not null unique,
+  age int,
+  country varchar(25),
+  sign_up_date timestamp default now()
+)
+
+-- inserted 600 person data
+
+drop index idx_users_email
+
+EXPLAIN ANALYSE
+select * from users where user_email = 'elina.dcruz528@example.com'
+
+create index idx_users_email
+on users(user_email)
+```
