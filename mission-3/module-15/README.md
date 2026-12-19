@@ -248,3 +248,48 @@ FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 
 FOREIGN KEY (user_id) = এই টেবিলের কলাম।
 REFERENCES users(id) = অন্য টেবিলের (প্যারেন্ট) কলাম।
+
+# 15-9: Understanding Inner Join
+
+```SQL
+-- User table
+
+create table users (
+  id serial primary key,
+  username varchar(25) not null,
+)
+
+create table posts (
+  id serial primary key,
+  title text not null,
+  user_id int references users(id)
+)
+
+
+insert into users (username) values
+('Aksas'),
+('Batas'),
+('Bristy'),
+('Moyna'),
+('Sopna');
+
+
+INSERT INTO posts (title, user_id) VALUES
+('There are very sunny today. ☀️', 2),
+('Learning Foreign Keys in SQL! 🚀', 1),
+('Coffee time is the best time. ☕', 2),
+('Just finished a great book. 📚', 5),
+('Enjoying the rainy evening. 🌧️', 4);
+
+
+-- Retrive all posts title with their username
+
+select title, username from posts
+join users on posts.user_id = users.id
+--//
+select * from posts
+join users on posts.user_id = users.id
+--//
+select p.id as post_id, title, username from posts as p
+join users as u on p.user_id = u.id
+```
