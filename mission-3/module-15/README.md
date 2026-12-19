@@ -202,3 +202,49 @@ CREATE TABLE Orders (
 | **কাজ**              | নিজ টেবিলের প্রতিটি রো ইউনিকভাবে চেনায় | অন্য টেবিলের সাথে লিংক তৈরি করে             |
 | **ডুপ্লিকেট ভ্যালু** | এলাউ করে না (Unique)                   | এলাউ করে (একজন ইউজার অনেক অর্ডার করতে পারে) |
 | **NULL ভ্যালু**      | হতে পারে না                            | হতে পারে                                    |
+
+# 15-8: Adding Foreign Key Constraint
+
+SQL-এ Foreign Key Constraint যোগ করার ২টি সহজ উপায় আছে:
+
+১. নতুন টেবিল তৈরির সময় (CREATE TABLE)
+
+টেবিল বানানোর সময়ই কলামের সাথে কানেকশন সেট করে দেওয়া যায়।
+
+```SQL
+CREATE TABLE posts (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    title VARCHAR(255),
+    user_id INT,
+    FOREIGN KEY (user_id) REFERENCES users(id)
+);
+```
+
+২. আগে থেকে থাকা টেবিলে (ALTER TABLE)
+
+টেবিল আগে থেকেই তৈরি থাকলে ALTER TABLE ব্যবহার করে পরে যোগ করা যায়।
+
+```SQL
+ALTER TABLE posts
+ADD CONSTRAINT fk_user_post
+FOREIGN KEY (user_id) REFERENCES users(id);
+```
+
+(এখানে fk_user_post হলো কনস্ট্রেইন্টটির একটি নাম, যেটা পরে ডিলিট বা এডিট করতে কাজে লাগে।)
+
+বোনাস (Deletion Rule):
+Foreign Key যোগ করার সময় এক লাইনে এটাও বলে দিতে পারেন যে, users টেবিল থেকে কোনো ইউজার ডিলিট হলে তার পোস্টগুলোর কী হবে:
+
+ON DELETE CASCADE: ইউজার ডিলিট হলে তার সব পোস্টও অটোমেটিক ডিলিট হয়ে যাবে।
+ON DELETE SET NULL: ইউজার ডিলিট হলে পোস্ট থাকবে, শুধু user_id টা NULL হয়ে যাবে।
+
+উদাহরণ:
+
+```SQL
+FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+```
+
+মনে রাখার টিপস:
+
+FOREIGN KEY (user_id) = এই টেবিলের কলাম।
+REFERENCES users(id) = অন্য টেবিলের (প্যারেন্ট) কলাম।
