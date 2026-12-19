@@ -314,3 +314,13 @@ select max(age) from students2
 select count(age), sum(age), avg(age), min(age), max(age) from students2
 
 ```
+
+# 14-10: Practice Task
+
+হ্যালো ডেভেলপারস,
+
+আপনাদের জন্য মডিউল ১২, ১৩ এবং ১৪ এর উপর ভিত্তি করে Practice Task চলে আসল । ঠাণ্ডা মাথায় প্র্যাকটিস করে ফেল!
+
+Practice Link:
+
+`https://github.com/Apollo-Level2-Web-Dev/postgreSQL_query_task`
