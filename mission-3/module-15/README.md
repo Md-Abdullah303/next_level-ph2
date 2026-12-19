@@ -293,3 +293,43 @@ join users on posts.user_id = users.id
 select p.id as post_id, title, username from posts as p
 join users as u on p.user_id = u.id
 ```
+
+# 15-10: Left Join Made Easy
+
+(যেই table এর কথা আগে বলে হবে তাকে Primary table/Left table বলে)
+
+Inner Join
+
+> কাজ: দুটি টেবিলের মধ্যে শুধু কমন / মিল থাকা ডেটাগুলো একসাথে দেখায়।
+
+```SQL
+select p.id as post_id, title, username from posts as p
+join users as u on p.user_id = u.id
+```
+
+LEFT JOIN (বা LEFT OUTER JOIN)
+
+> কাজ: বাম পাশের (Primary/Left) টেবিলের সব ডেটা দেখাবে, আর ডান পাশের টেবিল থেকে শুধু মিল থাকা ডেটাগুলো আনবে।<br>সহজ কথায়: যেই পোস্টের ইউজার ডিলিট হয়ে গেছে বা নেই (NULL), সেই পোস্টটাও দেখাবে—শুধু username এর জায়গায় NULL আসবে।
+
+```SQL
+select p.id as post_id, title, username from posts as p
+left join users as u on p.user_id = u.id;
+```
+
+RIGHT JOIN (বা RIGHT OUTER JOIN)
+
+> কাজ: ডান পাশের (Right) টেবিলের সব ডেটা দেখাবে, আর বাম পাশের টেবিল থেকে শুধু মিল থাকা ডেটাগুলো আনবে।<br>সহজ কথায়: users টেবিলের সব ইউজারকে দেখাবে—যারা কোনো পোস্ট করেনি তাদের ক্ষেত্রে post_id এবং title এর জায়গায় NULL আসবে।
+
+```SQL
+select p.id as post_id, title, username from posts as p
+right join users as u on p.user_id = u.id;
+```
+
+FULL JOIN (বা FULL OUTER JOIN)
+
+> কাজ: দুটি টেবিলেরই সব ডেটা দেখাবে (মিল থাকুক বা না থাকুক)।<br>সহজ কথায়: সব পোস্ট এবং সব ইউজার একসাথে আসবে। যেখানে মিল নেই, সেখানে ফাঁকা জায়গায় NULL বসবে।
+
+```SQL
+select p.id as post_id, title, username from posts as p
+full join users as u on p.user_id = u.id;
+```
