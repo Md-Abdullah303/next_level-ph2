@@ -241,3 +241,76 @@ where country in ('Bangladesh', 'UK', 'India')
 select student_id as "id", first_name as "Frist Name", age, country, course from students2
 where course in ('Physics', 'Mathematics', 'Biology')
 ```
+
+# 14-7: LIKE Vs ILIKE
+
+```postgreSQL
+
+-- select students whose first name starts with 'A'.
+
+select * from students2
+where email like 'a%'
+
+select * from students2
+where email Ilike 'A%'
+
+
+-- select students whose last name ends with 'n'.
+
+select * from students2
+where last_name like '%n'
+
+```
+
+# 14-8 to 14-9: NOT & Scalar Functions
+
+```postgreSQL
+
+-- NOT
+
+-- Select students who are not from Bangladesh
+-- Select students whose greade is not 'A'
+
+
+select first_name, course, age,dob, country from students2
+where not country = 'Bangladesh'
+
+
+select first_name, grade, age,dob, country from students2
+where not grade = 'A'
+
+
+-----------------------------------------------------
+
+
+-- Scaler function
+-- upper, lower, concat, length
+
+
+-- Aggregate functions
+-- avg, max, min, sum, count
+
+
+select upper(first_name) as first_name_in_upper, first_name, age, country from students2
+
+select lower(first_name) as first_name_in_lower, first_name, age, country from students2
+
+select concat(first_name, last_name) as full_name_in_concat, first_name, age, country from students2
+
+select length(first_name), first_name from students2
+
+---- aggregate
+
+select avg(age) from students2
+
+select sum(age) from students2
+
+select count(age) from students2
+
+select min(age) from students2
+
+select max(age) from students2
+
+select count(age), sum(age), avg(age), min(age), max(age) from students2
+
+```
