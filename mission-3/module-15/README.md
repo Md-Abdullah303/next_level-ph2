@@ -69,3 +69,55 @@ delete form students2 where country = 'UK' and age > 40 and grade = 'C'
 
 
 ```
+
+# 15-5 to 15-6: GROUP BY Explained
+
+```postgreSQL
+
+select
+  *
+from
+  students2
+select
+  country,
+  avg(age),
+  sum(age)
+from
+  students2
+group by
+  country
+  -- Count studnets by country
+select
+  country,
+  count(*)
+from
+  students2
+group by
+  country
+  -- Count studnets by grade
+select
+  grade,
+  count(*)
+from
+  students2
+group by
+  grade
+  -------------------------------
+  -- courses with more then 1 students
+select
+  course,
+  count(*)
+from
+  students2
+group by
+  course
+having count(*) > 1
+
+
+-- countries where average student age is greter then 21
+select country, avg(age) from students2
+group by country
+having avg(age) > 21
+
+
+```
