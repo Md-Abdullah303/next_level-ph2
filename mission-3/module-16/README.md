@@ -1,0 +1,154 @@
+# 16-1 to 16-3: Practice SQL With Mentor - Part 1
+
+```SQL
+-- creating emplooyes and departments table
+
+create table employees (
+  employee_id serial primary key,
+  employee_name varchar(50),
+  department_id int references departments (department_id),
+  salary decimal(10,2),
+  hire_date date
+  );
+
+create table departments (
+  department_id serial primary key,
+  department_name varchar(50)
+);
+
+
+-- inserting data
+
+-- 1. আগে departments টেবিলে ডেটা ইনসার্ট করুন
+INSERT INTO departments (department_name) VALUES
+('Human Resources'),
+('Engineering'),
+('Marketing'),
+('Finance');
+
+-- 2. এরপর employees টেবিলে ডেটা ইনসার্ট করুন
+INSERT INTO employees (employee_name, department_id, salary, hire_date) VALUES
+('John Doe', 1, 55000.00, '2023-01-15'),
+('Jane Smith', 2, 75000.00, '2022-06-01'),
+('Rahim Ahmed', 2, 82000.50, '2021-11-10'),
+('Sara Khan', 3, 60000.00, '2024-02-20'),
+('Karim Uddin', 4, 68000.00, '2023-08-05'),
+('Lujain Ali', 1, 52000.00, '2025-03-12');
+
+
+-- 1. inner join to retrieve employee and department information:
+
+select * from employees
+inner join departments on employees.department_id = departments.department_id
+-- or
+select * from employees as e
+inner join departments as d on e.department_id = d.department_id
+-- or
+select * from employees
+inner join departments using(department_id)
+
+
+
+-- 2. show department name with average salary :
+
+
+select department_name, round(avg(salary)) from employees
+inner join departments using(department_id)
+group by department_name
+
+
+
+-- 3. count employees in each department :
+
+select department_name, count(*) from employees
+inner join departments using(department_id)
+group by department_name
+
+
+-- 4. find the department name with the highest average salary :
+
+select department_name, round(avg(salary)) as avg_salary from employees
+inner join departments using(department_id)
+group by department_name order by avg_salary desc limit 1
+
+
+-- 5. Count emplooys hired each year :
+
+select extract(year from hire_date) as hire_year, count(*) from employees
+group by hire_year
+
+
+```
+
+# 16-4: Subquery Basics
+
+```SQL
+-- create employees
+
+create table employees (
+  id serial primary key,
+  name varchar(50),
+  department varchar(50),
+  salary int
+);
+
+insert into employees (name, department, salary) values
+('Selimba', 'IT', 60000);
+
+
+-- find the highest salary
+
+select max(salary) from employees
+
+-- Find which employee gets the highest salary
+
+select * from employees
+where salary = (select max(salary) from employees)
+
+
+-- Find employee who earn than the average salary
+
+select * from employees
+where salary > (select avg(salary) from employees)
+
+
+-- Name of the employee who gets the highest salary in HR department
+
+
+select * from employees
+where salary = (
+  select max(salary) from employees
+  where department = 'HR'
+  ) and department = 'HR'
+```
+
+# 16-5: Functions Explained
+
+```SQL
+
+create function emp_count()
+returns int
+language sql
+as
+$$
+    select count(*) from employees
+$$
+
+
+select emp_count()
+
+
+
+create function delete_emp_id(emp_id int)
+returns void
+language sql
+as
+$$
+  delete from employees where id = emp_id
+$$
+
+
+select delete_emp_id(5)
+
+
+```
