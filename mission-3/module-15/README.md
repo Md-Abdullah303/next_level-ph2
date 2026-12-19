@@ -333,3 +333,45 @@ FULL JOIN (বা FULL OUTER JOIN)
 select p.id as post_id, title, username from posts as p
 full join users as u on p.user_id = u.id;
 ```
+
+# 15-12: All Joins Overview (Cross & Natural Too)
+
+```SQL
+create table employee (
+  emp_id int,
+  emp_name varchar(50),
+  dapt_id int
+)
+
+create table departments (
+  dept_id int,
+  dept_name varchar(50)
+)
+
+
+-- Inserting sample data
+insert into employee values (1,'John Doe', 101)
+insert into employee values (2,'Jane smith', 102)
+
+
+insert into departments values (101,'Human Resources')
+insert into departments values (101, 'Marketing')
+
+select * from employee;
+
+----
+
+-- cross join
+
+select * from employee
+cross join departments
+
+
+-- natural join
+select * from employee
+natural join departments
+```
+
+# 15-13: Practice Task
+
+Practice Task: `https://github.com/Apollo-Level2-Web-Dev/PostgreSQL-b7-module15-practice-tasks`
