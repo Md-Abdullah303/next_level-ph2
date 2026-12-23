@@ -11,3 +11,4 @@ Mission 2
 Mission 3
 
 - **[Database Fundamentals, keys & ER Diagrams](./mission-3/module-11/README.md)**
+- **[Normalization & Getting Started with PostgreSQL](./mission-3/module-12/README.md)**
