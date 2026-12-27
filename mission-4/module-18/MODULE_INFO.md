@@ -205,3 +205,30 @@ const makeLunch = async () => {
 
 makeLunch();
 ```
+
+# 18-9: Install Drizzle & Connect to PostgreSQL Part 1 
+
+শুরুতে আমরা postgresql কে on করব। then akta database create korbo.
+```bash
+CREATE DATABASE taskflow;
+```
+
+### Anatomy of a connection string : 
+> postgresql://postgres:mypassword@localhost:5432/taskflow
+
+**postgresql://** --> Database type: like the country <br>
+**postgres** --> Username: like your name <br>
+**mypassword** --> Password: like the key <br>
+**localhost** --> Host: like the area <br>
+**5432** --> Port: like the house number <br>
+**taskflow** --> Database name: like the flat number <br>
+
+আমরা যদি আমাদের database এর password ar vetor spacial symble রাখি @,# তাইলে `p@ss` use না করে `p%40ss` use করব এখানে %40 mane @
+
+Now we starting to install the Drizzle:
+
+- `bun add -E drizzle-orm@rc`
+- `bun add pg`
+- `bun add -d -E drizzle-kit@rc`
+- `bun add -d @types/pg`
+
