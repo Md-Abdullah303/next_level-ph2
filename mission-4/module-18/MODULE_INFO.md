@@ -114,3 +114,94 @@ biome lint and format এর কাজ এক্সাথেই করতে প
 
 কোণও নির্দিষ্ট লাইন থেকে lint তা বাদ দেওয়ার জন্য `// biome-ignore lint: --something--` use করা হয়।
 
+# 18-7 to 18-2: Async Refresher – Callbacks, Promises & async/await Part 1-2
+
+What is Async?
+> আমার ভাসায় যদি বলি যখন কোণও ফাইল run হয়, তখন সেখানে আনেক কাজ থাকে জার মাজে কিছু ততখানিক হইয়া যায় আর কিছু করতে সময় লাগে। তো আমাদের js এ line by line code execute হয় জার জন্য এটি একটা সমস্যা create kore। যা থিক করার জন্য Async এসে থাকে আখানে যা এখন হওয়ার তা এখন এ হয়ে যাবে আর যা হতে time লাগবে তাকে টার মতন হতে দিবে অ্যান্ড পরের লাইন এ ছলে যাবে। পরে সেই সময় নেয়া কাজ হলে গেলে টার অউতপুত দেখাবে।
+
+JavaScript এর সুরু দিকে আমরা function diye ai kaj kortam
+```typescript
+
+const cook = (food:string, done:(meal:string)=> void)=> {
+   setTimeout(()=> done(`Cooked ${food}`))
+}
+
+cook("rice", (rice)=> {
+   console.log(rice)
+   cook("chicken", (chicken)=> {
+      clconsole.log(chicken)
+      cook("dal", (dal)=> {
+         console.log(dal)
+      })
+   })
+})
+
+```
+
+এখানে দেখা যায় এত কাজ করে আমাদের কত কোড লেখা লাগসে এখানে আরও line add করলেন তাইলে আমাদের এখানে একটা function callback hell create holo ja thik na তাই এর পর আমরা আরও ভাল করে করতে ছাইলে আমরা promise use করতে পারি। 
+
+> ### Prosie: the token is your hand <br> There are 3 stage <br> Pending : Still waiting, <br> Fulfilled : Success:resoleve, <br> Rejected : Error reject <br> We cannot serve you now. keep this token: you will get your food, or we will tell you why not.
+
+```typescript
+const cookAsync = (food: string): Promise<string> => {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      if (food === "") {
+        reject(new Error("No food given"));
+        return;
+      }
+      resolve(`Cooked ${food}`);
+    }, 1000);
+  });
+};
+
+cookAsync("rice")
+  .then((rice) => {
+    console.log(rice);
+    return cookAsync("chicken");
+  })
+  .then((chicken) => console.log(chicken))
+  .catch((error) => console.log("Problem:", error.message));
+
+cookAsync("")
+  .then((result) => console.log(result))
+  .catch((error) => console.log("Problem:", error.message));
+```
+
+এটি আগের থেকে ভালো কিন্তু এখানে আনেক nested হইয়া যায় মাজে মাজে জার জন্য কোড লেখতে এবং বুজতে সমস্যা হয়। তাই আমারা সব থেকে ভালো উপায় Async/Awite use করব 
+
+```typescript
+const cookAsync = (food: string): Promise<string> => {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      if (food === "") {
+        reject(new Error("No food given"));
+        return;
+      }
+      resolve(`Cooked ${food}`);
+    }, 1000);
+  });
+};
+
+const makeLunch = async () => {
+  try {
+    const rice = await cookAsync("rice");
+    console.log(rice);
+
+    const chicken = await cookAsync("chicken");
+    console.log(chicken);
+
+    //! নিছের পার্ট run করার জন্য এটা off করতে হবে কারন এটা reject হইতাসে অ্যান্ড এরর catch block এ চলে জাইতাসে।
+    const nothing = await cookAsync("");
+    console.log(nothing);
+
+    // we can sent promise in one request
+    const [dim, dal] = await Promise.all([cookAsync("dim"), cookAsync("dal")]);
+    console.log(dim, dal);
+  } catch (error) {
+    console.log("Problem:", (error as Error).message);
+  }
+};
+
+makeLunch();
+```
