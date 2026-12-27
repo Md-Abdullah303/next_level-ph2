@@ -1,3 +1,7 @@
+# 18-1: Module Introduction – Welcome to Mission 4
+
+Full mission 4 ki ki kora no hobe ta bole hoise.
+
 # 18-2: From Raw SQL to ORM – Why Drizzle?
 
 ## 🚨 Problems with Raw SQL (in TypeScript)
@@ -51,3 +55,39 @@ tsconfig.json: three strict switches
 - strict
 - noUncheckedIndexedAccess
 - exactOptionalPropertyTypes
+
+[taskflow te je amder `module: nodenext` rakha hoise tar karon holo amra age bundeller use kortam jar karone kono file theke kisu import korle .js/.ts lagaiya rakhto ja deployment a somossa kore ta aranor jonno and etc somossa theke bachar jonno amara nodenext aibar use korbo]
+
+### এই ৩ টা পার্ট এ taskflow যা যা করসি
+
+- src/config/env.ts file এ only port ke export korsi
+- src/app.ts file -> app.ts ar code lekhsi
+- src/server.ts file -> bootstrap func make kore amader server run kortasi
+
+> Yes, অনার ৩ টা পার্ট লাগসে new project install করিয়ে Bun install করাতে। 🫪
+
+# 18-5: Biome – Format and Lint in One Tool (Part 1)
+
+## 🎨 Formatter vs 🔍 Linter
+
+| Feature            | Formatter                                     | Linter                                        |
+| :----------------- | :-------------------------------------------- | :-------------------------------------------- |
+| **Main Question**  | How does the code **look**?                   | Is anything **wrong** in the code?            |
+| **What it checks** | Spaces, tabs, quotes, semicolons, line breaks | Unused variables, `any` types, potential bugs |
+| **Analogy**        | Neat handwriting in an exam copy ✍️           | The teacher's red pen marking mistakes 🖊️     |
+
+---
+
+## ⚡ Why Biome?
+
+Previously, we needed **two separate tools** (e.g., **Prettier** for formatting + **ESLint** for linting).  
+**Biome** combines both into **one single, super-fast tool**.
+
+---
+
+## 🛠️ Setup & Configuration
+
+1. **Install Biome (exact dev dependency):**
+   ```bash
+   bun add -D -E @biomejs/biome
+   ```
