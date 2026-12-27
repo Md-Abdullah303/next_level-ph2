@@ -66,7 +66,7 @@ tsconfig.json: three strict switches
 
 > Yes, অনার ৩ টা পার্ট লাগসে new project install করিয়ে Bun install করাতে। 🫪
 
-# 18-5: Biome – Format and Lint in One Tool (Part 1)
+# 18-5 to 18-6: Biome – Format and Lint in One Tool (Part 1 to Part 2 )
 
 ## 🎨 Formatter vs 🔍 Linter
 
@@ -91,3 +91,26 @@ Previously, we needed **two separate tools** (e.g., **Prettier** for formatting 
    ```bash
    bun add -D -E @biomejs/biome
    ```
+2. **Now We DO Biome Init**
+   ```bash
+   bunx biome init
+   ```
+   now we have a biome.json
+3. Then we right some scripts for biome
+
+```json
+"check": "biome check",
+"check:write": "biome check --write",
+"lint": "biome lint",
+"format": "biome format --write"
+
+```
+
+কোণও ফাইল এ সমস্যা আসে কিনা টা check করার জন্য: `"check": "biome check"`
+
+সমস্যা ফাইল গুলো যা safe ভাবে থিক করা যাবে তার জন্যঃ `"check:write": "biome check --write"`
+
+biome lint and format এর কাজ এক্সাথেই করতে পারে কিন্তু যদি আমাদের আলাদা আলাদা ভাবে করতে প্রয়োজন হয় তাইলে আমার next tow command ues করব।
+
+কোণও নির্দিষ্ট লাইন থেকে lint তা বাদ দেওয়ার জন্য `// biome-ignore lint: --something--` use করা হয়।
+
