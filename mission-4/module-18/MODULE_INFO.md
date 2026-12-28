@@ -314,3 +314,33 @@ export const usersTable = pgTable("users", {
   email: varchar({ length: 255 }).notNull().unique(),
 });
 ```
+
+# 18-13: Drizzle Kit & Migrations – generate and migrate Part 1
+
+root a amra drizzle.config.ts make korbo :
+
+```typescript
+import "dotenv/config";
+import { defineConfig } from "drizzle-kit";
+
+export default defineConfig({
+  out: "./drizzle",
+  schema: "./src/db/schema",
+  dialect: "postgresql",
+  dbCredentials: {
+    // biome-ignore lint: This is definitely a string
+    url: process.env.DATABASE_URL!,
+  },
+});
+```
+
+# 18-14: Drizzle Kit & Migrations – generate and migrate Part 2
+
+There are tow type command for use Drizzle kit
+
+```json
+"db:generate": "drizzle-kit generate",
+"db:migrate": "drizzle-kit migrate",
+```
+
+without drizzle.config.ts file this command is use less
