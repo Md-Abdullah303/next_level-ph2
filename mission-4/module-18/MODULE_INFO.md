@@ -285,3 +285,32 @@ export const userTable = pgTable("users", {
 |  boolean   |      boolean()      |     boolean      |
 | timestamp  |     timestamp()     |       Date       |
 |    enum    |     pgEnum(...)     | union of strings |
+
+# 18-12: Columns, Data Types & Constraints
+
+```typescript
+export const usersTable = pgTable("users", {
+  id: integer(),
+  name: varchar({ length: 255 }),
+  age: integer(),
+  email: varchar({ length: 255 }),
+});
+```
+
+Here we can saw some problem like:
+
+- id can be null or duplicate
+- name can be duplicate
+- age can be nagetive, dulicate and null
+- email can also be duplicate and null
+
+That's why we upgrade our users schema:
+
+```typescript
+export const usersTable = pgTable("users", {
+  id: integer().primaryKey().generatedAlwaysAsIdentity(),
+  name: varchar({ length: 255 }).notNull(),
+  age: integer().notNull(),
+  email: varchar({ length: 255 }).notNull().unique(),
+});
+```
