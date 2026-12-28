@@ -46,3 +46,7 @@ Six Status codes to know
 # 19-3: Simple First: Users CRUD Inside app.ts
 
 app.ts file এ All Data Get API, Single Data Get API Post Data API create korsi
+
+# 19-4: Migrating Mission 2's pg Code to Drizzle
+
+Make src/modules/users/user.repository.ts --> Done
