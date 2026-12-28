@@ -344,3 +344,15 @@ There are tow type command for use Drizzle kit
 ```
 
 without drizzle.config.ts file this command is use less
+
+# 18-15: push vs Migrations & Drizzle Studio
+
+> There is a new command from drizzle kit `drizzle-kit push` এটা use করলে এটি সরাসরি আমাদের drizzle এর generate এর কাজ করে না এবং কোণও history ও রাখে না।
+
+`bunx drizzle-kit push --explain`
+
+> এখানে ও drizzle-kit push কমান্ড run করলে কি কি করত তা বলবে।
+
+`bunx drizzle-kit studio`
+
+> Ai command ti run korle drizzle-kit ar studio te niya jabe jekhane amra amder database, table dekhte and update etc kaj korte parbo chaile
