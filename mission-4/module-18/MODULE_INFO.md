@@ -232,3 +232,17 @@ Now we starting to install the Drizzle:
 - `bun add -d -E drizzle-kit@rc`
 - `bun add -d @types/pg`
 
+
+# 18-10: Install Drizzle & Connect to PostgreSQL Part 2
+
+এখন আমরা বুজব কোনটা কি কাজ করছেঃ
+- **drizzle-orm**: Builds the query, keeps the types
+- **pg + @types/pg**: The driver: Node.js to PostgreSQL bridge, with typescript types
+- **PostgreSQL**: Stores the data
+- **drizzle-kit**: Migrations and Drizzle Studio
+
+### এই পার্ট এ taskflow যা যা করসি
+
+- ent.ts file a DATABASE_URL set korsi
+- src/db/index.ts file a drizzle import korsi from "drizzle-orm/node-postgres" and connection (obj ar vetor databaseUrl disi) and looger true korsi jate kon query run hobe amra bujte parbo
+- src/index.ts file a database ke connect korsi
