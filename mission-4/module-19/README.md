@@ -50,3 +50,9 @@ app.ts file এ All Data Get API, Single Data Get API Post Data API create korsi
 # 19-4: Migrating Mission 2's pg Code to Drizzle
 
 Make src/modules/users/user.repository.ts --> Done
+
+# 19-5: Separation of Concerns: Route → Controller → Service → Repository
+
+import \* as userRepository from "./user.repository";
+
+ata ke name space import bole.
