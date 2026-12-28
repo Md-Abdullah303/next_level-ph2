@@ -42,3 +42,7 @@ Six Status codes to know
 |404|Not Found|Out of stock|
 |409|Conflict|Table already taken|
 |500|Server Error|Fire in the kitchen|
+
+# 19-3: Simple First: Users CRUD Inside app.ts
+
+app.ts file এ All Data Get API, Single Data Get API Post Data API create korsi
