@@ -117,28 +117,28 @@ biome lint and format এর কাজ এক্সাথেই করতে প
 # 18-7 to 18-2: Async Refresher – Callbacks, Promises & async/await Part 1-2
 
 What is Async?
+
 > আমার ভাসায় যদি বলি যখন কোণও ফাইল run হয়, তখন সেখানে আনেক কাজ থাকে জার মাজে কিছু ততখানিক হইয়া যায় আর কিছু করতে সময় লাগে। তো আমাদের js এ line by line code execute হয় জার জন্য এটি একটা সমস্যা create kore। যা থিক করার জন্য Async এসে থাকে আখানে যা এখন হওয়ার তা এখন এ হয়ে যাবে আর যা হতে time লাগবে তাকে টার মতন হতে দিবে অ্যান্ড পরের লাইন এ ছলে যাবে। পরে সেই সময় নেয়া কাজ হলে গেলে টার অউতপুত দেখাবে।
 
 JavaScript এর সুরু দিকে আমরা function diye ai kaj kortam
+
 ```typescript
+const cook = (food: string, done: (meal: string) => void) => {
+  setTimeout(() => done(`Cooked ${food}`));
+};
 
-const cook = (food:string, done:(meal:string)=> void)=> {
-   setTimeout(()=> done(`Cooked ${food}`))
-}
-
-cook("rice", (rice)=> {
-   console.log(rice)
-   cook("chicken", (chicken)=> {
-      clconsole.log(chicken)
-      cook("dal", (dal)=> {
-         console.log(dal)
-      })
-   })
-})
-
+cook("rice", (rice) => {
+  console.log(rice);
+  cook("chicken", (chicken) => {
+    clconsole.log(chicken);
+    cook("dal", (dal) => {
+      console.log(dal);
+    });
+  });
+});
 ```
 
-এখানে দেখা যায় এত কাজ করে আমাদের কত কোড লেখা লাগসে এখানে আরও line add করলেন তাইলে আমাদের এখানে একটা function callback hell create holo ja thik na তাই এর পর আমরা আরও ভাল করে করতে ছাইলে আমরা promise use করতে পারি। 
+এখানে দেখা যায় এত কাজ করে আমাদের কত কোড লেখা লাগসে এখানে আরও line add করলেন তাইলে আমাদের এখানে একটা function callback hell create holo ja thik na তাই এর পর আমরা আরও ভাল করে করতে ছাইলে আমরা promise use করতে পারি।
 
 > ### Prosie: the token is your hand <br> There are 3 stage <br> Pending : Still waiting, <br> Fulfilled : Success:resoleve, <br> Rejected : Error reject <br> We cannot serve you now. keep this token: you will get your food, or we will tell you why not.
 
@@ -168,7 +168,7 @@ cookAsync("")
   .catch((error) => console.log("Problem:", error.message));
 ```
 
-এটি আগের থেকে ভালো কিন্তু এখানে আনেক nested হইয়া যায় মাজে মাজে জার জন্য কোড লেখতে এবং বুজতে সমস্যা হয়। তাই আমারা সব থেকে ভালো উপায় Async/Awite use করব 
+এটি আগের থেকে ভালো কিন্তু এখানে আনেক nested হইয়া যায় মাজে মাজে জার জন্য কোড লেখতে এবং বুজতে সমস্যা হয়। তাই আমারা সব থেকে ভালো উপায় Async/Awite use করব
 
 ```typescript
 const cookAsync = (food: string): Promise<string> => {
@@ -206,14 +206,16 @@ const makeLunch = async () => {
 makeLunch();
 ```
 
-# 18-9: Install Drizzle & Connect to PostgreSQL Part 1 
+# 18-9: Install Drizzle & Connect to PostgreSQL Part 1
 
 শুরুতে আমরা postgresql কে on করব। then akta database create korbo.
+
 ```bash
 CREATE DATABASE taskflow;
 ```
 
-### Anatomy of a connection string : 
+### Anatomy of a connection string :
+
 > postgresql://postgres:mypassword@localhost:5432/taskflow
 
 **postgresql://** --> Database type: like the country <br>
@@ -232,10 +234,10 @@ Now we starting to install the Drizzle:
 - `bun add -d -E drizzle-kit@rc`
 - `bun add -d @types/pg`
 
-
 # 18-10: Install Drizzle & Connect to PostgreSQL Part 2
 
 এখন আমরা বুজব কোনটা কি কাজ করছেঃ
+
 - **drizzle-orm**: Builds the query, keeps the types
 - **pg + @types/pg**: The driver: Node.js to PostgreSQL bridge, with typescript types
 - **PostgreSQL**: Stores the data
@@ -246,3 +248,40 @@ Now we starting to install the Drizzle:
 - ent.ts file a DATABASE_URL set korsi
 - src/db/index.ts file a drizzle import korsi from "drizzle-orm/node-postgres" and connection (obj ar vetor databaseUrl disi) and looger true korsi jate kon query run hobe amra bujte parbo
 - src/index.ts file a database ke connect korsi
+  18-11:
+- src/db/schema/users.ts a usersTable create korlam
+
+# 18-11: Drizzle Schema Anatomy – Your First Table
+
+Tow languages for one identical table.
+
+```sql
+CREATE TABLE users(
+  id integer,
+  name varchar(255),
+  age integer,
+  email varchar(255)
+);
+```
+
+and the TS code
+
+```typescript
+export const userTable = pgTable("users", {
+  id: integer(),
+  name: varchar({ length: 255 }),
+  age: integer(),
+  email: varchar({ length: 255 }),
+});
+```
+
+### Data types: SQL, Drizzle and Typescript
+
+|    SQL     |       Drizzle       |    TypeScript    |
+| :--------: | :-----------------: | :--------------: |
+|  integer   |      integer()      |      number      |
+| varchar(n) | varchar({length:n}) |      string      |
+|    text    |       text()        |      string      |
+|  boolean   |      boolean()      |     boolean      |
+| timestamp  |     timestamp()     |       Date       |
+|    enum    |     pgEnum(...)     | union of strings |
