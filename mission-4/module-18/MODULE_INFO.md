@@ -356,3 +356,59 @@ without drizzle.config.ts file this command is use less
 `bunx drizzle-kit studio`
 
 > Ai command ti run korle drizzle-kit ar studio te niya jabe jekhane amra amder database, table dekhte and update etc kaj korte parbo chaile
+
+# 18-16: Type-safe Queries & Inferred Types Part 1
+
+INSERT A DATA :
+
+```typescript
+import { db } from "./db";
+import { usersTable } from "./db/schema/users";
+
+const main = async () => {
+  const [created] = await db
+    .insert(usersTable)
+    .values({
+      name: "Abdullah2",
+      age: 22,
+      email: "abdullah2@gmail.com",
+      phone: "0178964562",
+      address: "Dhaka",
+    })
+    .returning();
+  console.log("Created:", created);
+
+  await db.$client.end();
+};
+
+main();
+```
+
+GET ALL DATA & SINGEL DATA:
+
+```typescript
+import { eq } from "drizzle-orm";
+import { db } from "./db";
+import { usersTable } from "./db/schema/users";
+
+const main = async () => {
+  const users = await db.select().from(usersTable);
+  console.log("ALL:", users);
+
+  const [john] = await db
+    .select()
+    .from(usersTable)
+    .where(eq(usersTable.email, "abdullah2@gmail.com"));
+  console.log("John", john);
+
+  if (!john) {
+    console.log("Not found");
+  } else {
+    console.log(john.name);
+  }
+
+  await db.$client.end();
+};
+
+main();
+```

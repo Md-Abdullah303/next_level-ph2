@@ -1,16 +1,24 @@
+import { eq } from "drizzle-orm";
 import { db } from "./db";
+import { usersTable } from "./db/schema/users";
 
 const main = async () => {
-  try {
-    const result = await db.execute<{ now: Date }>("Select now()");
-    console.log("Database connected successfully!");
-    console.log(result.rows);
-  } catch (error) {
-    console.error("Database connection failed:", error);
-    process.exitCode = 1;
-  } finally {
-    await db.$client.end();
+  const users = await db.select().from(usersTable);
+  console.log("ALL:", users);
+
+  const [john] = await db
+    .select()
+    .from(usersTable)
+    .where(eq(usersTable.email, "abdullah2@gmail.com"));
+  console.log("John", john);
+
+  if (!john) {
+    console.log("Not found");
+  } else {
+    console.log(john.name);
   }
+
+  await db.$client.end();
 };
 
 main();
