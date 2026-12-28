@@ -412,3 +412,39 @@ const main = async () => {
 
 main();
 ```
+
+# 18-17: Type-safe Queries & Inferred Types Part 2
+
+UPDATED DATA & DELETE DATA:
+
+```typescript
+import { eq } from "drizzle-orm";
+import { db } from "./db";
+import { usersTable } from "./db/schema/users";
+
+const main = async () => {
+  // For updated
+  const [updated] = await db
+    .update(usersTable)
+    .set({ age: 21 })
+    .where(eq(usersTable.email, "abdullah2@gmail.com"))
+    .returning();
+  console.log("Updated:", updated);
+
+  // For delete
+  // await db.delete(usersTable).where(eq(usersTable.email, "abdullah2@gmail.com"))
+
+  await db.$client.end();
+};
+
+main();
+```
+
+see this 2 line of code :
+
+```typescript
+export type User = typeof usersTable.$inferSelect;
+export type NewUser = typeof usersTable.$inferInsert;
+```
+
+> `select` করার জন্য আমাদের type use করার জন্য আমরা **inferSelect** <br>`Updated` করার জন্য আমাদের type use করার জন্য আমরা **inferInsert**
