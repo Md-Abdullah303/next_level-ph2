@@ -16,3 +16,12 @@ https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status
 https://code.visualstudio.com/docs/nodejs/nodejs-debugging#_javascript-debug-terminal
 
 vs code debuger use kore dekhano hoise
+
+# 19.5-4: Getting Started with Zod - Schemas and Runtime Validation with parse
+
+For install ZOD use : `bun add zod`
+
+আমাদের client থেকে ডাঁটা আসার সময় আনেক সময় user bed user আসে তারা সঠিক ডাঁটা দেয় না, এর এই ডাঁটা যদি আমাদের database এ প্রবেশ করে তাহলে অনেক বড় সমস্যা হইয়া যাবে। তাই আমরা ZOD use করে থাকি, এখানে আমরা ২ টি কাজ করে থাকিঃ
+
+১। zod schema create: অর্থাৎ আমাদের client থেকে আসা ডাঁটা কেমন হতে হবে আমরা তা নিরধারন করে দেই আখানে।
+২। zod parsing data: এখানে আমরা আমাদের schema use করে দেখি যেই ডাঁটা আসছে সেটা কি আমাদের schema পাস করে আস্তে পারসে নি? যদি আস্তে পারে তাইলে তাকে সামনে জাইতে দিবো নাইলে তাকে error client কে send করে দিবো।

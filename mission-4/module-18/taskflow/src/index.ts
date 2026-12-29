@@ -1,22 +1,8 @@
-import { eq } from "drizzle-orm";
-import { db } from "./db";
-import { usersTable } from "./db/schema/users";
+import * as z from "zod";
 
-const main = async () => {
-  // For updated
-  const [updated] = await db
-    .update(usersTable)
-    .set({ age: 21 })
-    .where(eq(usersTable.email, "abdullah2@gmail.com"))
-    .returning();
-  console.log("Updated:", updated);
+const name = 23;
 
-  // For delete
-  await db
-    .delete(usersTable)
-    .where(eq(usersTable.email, "abdullah2@gmail.com"));
+const Name = z.string();
 
-  await db.$client.end();
-};
-
-main();
+Name.parse(name);
+console.log(Name.parse(name));
