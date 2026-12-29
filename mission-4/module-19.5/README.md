@@ -50,3 +50,18 @@ const Person = z.object({
 type Person = z.infer<typeof Person>;
 // => { name: string; age: number; }
 ```
+
+# 19.5-7: From Zod Issues to HTTP 400 - Field Errors with z.flattenError
+
+```typescript
+const flattened = z.flattenError(result.error);
+// { errors: string[], properties: { [key: string]: string[] } }
+
+{
+  formErrors: [ 'Unrecognized key: "extraKey"' ],
+  fieldErrors: {
+    username: [ 'Invalid input: expected string, received number' ],
+    favoriteNumbers: [ 'Invalid input: expected number, received string' ]
+  }
+}
+```
