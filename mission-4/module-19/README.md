@@ -56,3 +56,7 @@ Make src/modules/users/user.repository.ts --> Done
 import \* as userRepository from "./user.repository";
 
 ata ke name space import bole.
+
+# 19-6: Controller & Routes: Wiring the User Module
+
+user.controller / user.router create করছে getAllUsers, getUserById, createUser make করছে।

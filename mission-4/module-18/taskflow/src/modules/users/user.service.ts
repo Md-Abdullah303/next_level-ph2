@@ -1,3 +1,4 @@
+import { up } from "drizzle-kit/cli";
 import { NewUser } from "../../db/schema/users";
 import * as userRepository from "./user.repository";
 
@@ -21,4 +22,40 @@ export const createUser = async (payload: NewUser) => {
   const user = await userRepository.create(payload);
 
   return { ok: true as const, data: user };
+};
+
+export const updateUser = async (id: number, payload: Partial<NewUser>) => {
+  const exiting = await userRepository.findById(id);
+  if (!exiting) {
+    return {
+      ok: false as const,
+      reason: "NOT_FOUND" as const,
+      error: "User not found",
+    };
+  }
+
+  if (payload.email !== undefined) {
+    const emailOwner = await userRepository.findByEmail(payload.email);
+    if (emailOwner && emailOwner.id !== id) {
+      return {
+        ok: false as const,
+        reason: "EMAIL_TAKEN" as const,
+        error: "Email already in use",
+      };
+    }
+  }
+
+  const updated = await userRepository.update(id, payload);
+  if (!updated) {
+    return {
+      ok: false as const,
+      reason: "NOT_FOUND" as const,
+      error: "User not found",
+    };
+  }
+  return { ok: true as const, data: updated };
+};
+
+export const deleteUser = (id: number) => {
+  return userRepository.remove(id);
 };
