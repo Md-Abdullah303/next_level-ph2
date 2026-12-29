@@ -25,3 +25,7 @@ For install ZOD use : `bun add zod`
 
 ১। zod schema create: অর্থাৎ আমাদের client থেকে আসা ডাঁটা কেমন হতে হবে আমরা তা নিরধারন করে দেই আখানে।
 ২। zod parsing data: এখানে আমরা আমাদের schema use করে দেখি যেই ডাঁটা আসছে সেটা কি আমাদের schema পাস করে আস্তে পারসে নি? যদি আস্তে পারে তাইলে তাকে সামনে জাইতে দিবো নাইলে তাকে error client কে send করে দিবো।
+
+# 19.5-5: parse vs safeParse - Reading Zod Issues and Transforming Strings
+
+string নিয়া schema make and parsing, safeperse also string ar opor amra ki ki operation korte pari ta dekhaise

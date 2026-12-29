@@ -1,8 +1,8 @@
 import * as z from "zod";
 
-const name = 23;
+const name = true;
 
-const Name = z.string();
+const nameSchema = z.string();
 
-Name.parse(name);
-console.log(Name.parse(name));
+const result = nameSchema.safeParse(name);
+console.log(result.error?.issues[0]?.message);
