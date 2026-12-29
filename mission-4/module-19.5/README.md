@@ -65,3 +65,24 @@ const flattened = z.flattenError(result.error);
   }
 }
 ```
+
+# 9.5-8: Custom Zod Messages and TypeScript Input Types with z.infer
+
+https://zod.dev/error-customization
+
+```typescript
+import * as z from "zod";
+
+const result = z.string().safeParse(12); // { success: false, error: ZodError }
+result.error.issues;
+// [
+//   {
+//     expected: 'string',
+//     code: 'invalid_type',
+//     path: [],
+//     message: 'Invalid input: expected string, received number'
+//   }
+// ]
+```
+
+![alt text](image.png)

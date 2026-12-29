@@ -1,6 +1,7 @@
 import { up } from "drizzle-kit/cli";
 import { NewUser } from "../../db/schema/users";
 import * as userRepository from "./user.repository";
+import { createUserInputType } from "./user.validation";
 
 export const getAllUsers = () => {
   return userRepository.findAll();
@@ -10,7 +11,7 @@ export const getUserById = (id: number) => {
   return userRepository.findById(id);
 };
 
-export const createUser = async (payload: NewUser) => {
+export const createUser = async (payload: createUserInputType) => {
   const existing = await userRepository.findByEmail(payload.email);
   if (existing) {
     return {

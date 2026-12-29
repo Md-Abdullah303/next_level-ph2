@@ -1,9 +1,23 @@
 import { z } from "zod";
 
 export const createUserSchema = z.object({
-  name: z.string().trim().min(1).max(255),
-  age: z.int().min(0),
+  name: z
+    .string({ error: "Name required string!" })
+    .trim()
+    .min(1, { error: "Too Short!" })
+    .max(255, { error: "Too Long!" }),
+  age: z.int().min(0, { error: "Too Short!" }),
   email: z.email().max(255).toLowerCase(),
-  phone: z.string().trim().min(7).max(255),
-  address: z.string().trim().min(1).max(255),
+  phone: z
+    .string()
+    .trim()
+    .min(7, { error: "Too Short!" })
+    .max(255, { error: "Too Long!" }),
+  address: z
+    .string({ error: "Address required string!" })
+    .trim()
+    .min(1, { error: "Too Short!" })
+    .max(255),
 });
+
+export type createUserInputType = z.infer<typeof createUserSchema>;
