@@ -28,3 +28,7 @@ export const sendResponse = <T>(res: Response, data: TResponse<T>) => {
   });
 };
 ```
+
+# 20-2: sendResponse in the controllers
+
+Now sendResponse function use in all res.status().json() code
