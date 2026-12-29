@@ -1,7 +1,7 @@
 import { up } from "drizzle-kit/cli";
 import { NewUser } from "../../db/schema/users";
 import * as userRepository from "./user.repository";
-import { createUserInputType } from "./user.validation";
+import { createUserInputType, updateUserInputType } from "./user.validation";
 
 export const getAllUsers = () => {
   return userRepository.findAll();
@@ -25,7 +25,7 @@ export const createUser = async (payload: createUserInputType) => {
   return { ok: true as const, data: user };
 };
 
-export const updateUser = async (id: number, payload: Partial<NewUser>) => {
+export const updateUser = async (id: number, payload: updateUserInputType) => {
   const exiting = await userRepository.findById(id);
   if (!exiting) {
     return {

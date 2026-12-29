@@ -99,3 +99,22 @@ End the request-response cycle.
 Pass control to the next middleware function.
 
 > If a middleware function does not end the request-response cycle, it must call next() to pass control to the next middleware function. Otherwise, the request will be left hanging.
+
+# 19.5-10: Validating PATCH Requests with exactPartial and refine
+
+![alt text](image-1.png)
+![alt text](image-2.png)
+
+partial():
+
+> কোনো schema-এর সব property কে optional (key?: type | undefined) করে নতুন schema তৈরি করে। অর্থাৎ, value না দিলেও চলে, আবার সরাসরি undefined পাঠালেও accept করে।
+
+exactPartial():
+
+> এটিও সব property কে optional করে, কিন্তু strictly—অর্থাৎ key টা বাদ দেওয়া (omit করা) যাবে, কিন্তু ইচ্ছে করে undefined value পাঠালে error দিবে (key?: type, undefined allow করে না)।
+
+এক লাইনে মনে রাখার ট্রিক:
+
+> partial() = বাদ দেওয়া যাবে + undefined পাঠানো যাবে ✅ <br> exactPartial() = শুধু বাদ দেওয়া যাবে, undefined পাঠানো যাবে না ❌
+
+![alt text](image-3.png)
