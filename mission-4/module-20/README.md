@@ -45,3 +45,30 @@ Need to read this :
 Need to read this :
 
 - https://expressjs.com/en/guide/error-handling/#writing-error-handlers
+
+# 20-5: Known errors and the Postman collection
+
+Need to read this :
+
+- https://expressjs.com/en/guide/error-handling/#the-default-error-handler
+
+new part in globalErrorHandler :
+
+```typescript
+const getStatusCode = (err: unknown): number => {
+  if (typeof err === "object" && err !== null) {
+    const raw =
+      ("status" in err && typeof err.status === "number"
+        ? err.status
+        : undefined) ??
+      ("statusCode" in err && typeof err.statusCode === "number"
+        ? err.statusCode
+        : undefined);
+
+    if (raw !== undefined && raw >= 400 && raw < 600) {
+      return raw;
+    }
+  }
+  return 500;
+};
+```
