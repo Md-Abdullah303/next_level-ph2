@@ -1,0 +1,30 @@
+# 20-1: sendResponse: one shape for every reply
+
+নির্দিষ্ট sendResponse function make না করলে। আমরা যখন অনেক API নিয়া কাজ করব তখন, response send করার সময় ভুল ডাঁটা জাইতে পারে, যা পরে সমস্যার কারন হতে পারে তাই আমরা একটা কেন্দ্র বানাবো টার জন্য।
+
+Need to read this part:
+
+- https://expressjs.com/en/5x/api/response/#resjson
+- https://www.typescriptlang.org/docs/handbook/2/generics.html
+
+```typescript
+import { Response } from "express";
+
+type TResponse<T> = {
+  statusCode: number;
+  success: boolean;
+  message: string;
+  data?: T;
+  // biome-ignore lint: can be any type, as it can be an object or a string
+  error?: any;
+};
+
+export const sendResponse = <T>(res: Response, data: TResponse<T>) => {
+  res.status(data.statusCode).json({
+    success: data.success,
+    message: data.message,
+    data: data.data,
+    error: data.error,
+  });
+};
+```
