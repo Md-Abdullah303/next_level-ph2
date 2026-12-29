@@ -39,3 +39,9 @@ Need to read this :
 
 - https://expressjs.com/en/starter/faq/#how-do-i-handle-404-responses
 - https://expressjs.com/en/guide/error-handling/#errors-in-asynchronous-code
+
+# 20-4: The global error handler
+
+Need to read this :
+
+- https://expressjs.com/en/guide/error-handling/#writing-error-handlers

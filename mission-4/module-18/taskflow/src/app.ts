@@ -1,7 +1,8 @@
 import cookieParser from "cookie-parser";
 import cors from "cors";
-import express, { type Request, type Response } from "express";
+import express, { NextFunction, type Request, type Response } from "express";
 import { userRouters } from "./modules/users/user.route";
+import { globalErrorHandler } from "./errors/globalErrorHandler";
 
 export const app = express();
 
@@ -29,3 +30,6 @@ app.use("/api/users", userRouters);
 app.use((_req: Request, res: Response) => {
   res.status(404).json({ message: "Route not found" });
 });
+
+// Global Error Handling Middleware
+app.use(globalErrorHandler);
