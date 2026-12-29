@@ -32,3 +32,10 @@ export const sendResponse = <T>(res: Response, data: TResponse<T>) => {
 # 20-2: sendResponse in the controllers
 
 Now sendResponse function use in all res.status().json() code
+
+# 20-3: Not-found route and async errors
+
+Need to read this :
+
+- https://expressjs.com/en/starter/faq/#how-do-i-handle-404-responses
+- https://expressjs.com/en/guide/error-handling/#errors-in-asynchronous-code
