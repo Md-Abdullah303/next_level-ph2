@@ -86,3 +86,16 @@ result.error.issues;
 ```
 
 ![alt text](image.png)
+
+# 19.5-9: Reusable Express Validation with validateRequest and safeParseAsync
+
+https://expressjs.com/en/5x/guide/using-middleware/
+
+Middleware functions can perform the following tasks(middleware function কি কি করতে পারে):
+
+Execute any code.
+Modify the request and response objects.
+End the request-response cycle.
+Pass control to the next middleware function.
+
+> If a middleware function does not end the request-response cycle, it must call next() to pass control to the next middleware function. Otherwise, the request will be left hanging.
