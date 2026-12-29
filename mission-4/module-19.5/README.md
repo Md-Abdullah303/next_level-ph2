@@ -29,3 +29,24 @@ For install ZOD use : `bun add zod`
 # 19.5-5: parse vs safeParse - Reading Zod Issues and Transforming Strings
 
 string নিয়া schema make and parsing, safeperse also string ar opor amra ki ki operation korte pari ta dekhaise
+
+# 19.5-6: Building a User Schema with z.object, Integer Rules and Email Validation
+
+https://zod.dev/api?id=integers#integers
+
+number, email, objects নিয়া schema make and parsing also string ar opor amra ki ki operation korte pari ta dekhaise
+
+```typescript
+z.int(); // restricts to safe integer range
+z.int32(); // restrict to int32 range
+z.number();
+z.email();
+// all properties are required by default
+const Person = z.object({
+  name: z.string(),
+  age: z.number(),
+});
+
+type Person = z.infer<typeof Person>;
+// => { name: string; age: number; }
+```

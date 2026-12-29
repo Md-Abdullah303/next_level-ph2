@@ -1,8 +1,9 @@
-import * as z from "zod";
+import { createUserSchema } from "./modules/users/user.validation";
 
-const name = true;
+export const result = createUserSchema.safeParse({
+  name: "   ",
+  age: -5,
+  email: "abd",
+});
 
-const nameSchema = z.string();
-
-const result = nameSchema.safeParse(name);
-console.log(result.error?.issues[0]?.message);
+console.log(result.error?.issues);
