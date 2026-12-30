@@ -72,3 +72,8 @@ const getStatusCode = (err: unknown): number => {
   return 500;
 };
 ```
+
+# 20-6: From one table to many
+
+![alt text](image.png)
+![alt text](image-1.png)

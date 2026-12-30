@@ -8,16 +8,6 @@ export const createUserSchema = z.object({
     .max(255, { error: "Too Long!" }),
   age: z.int().min(0, { error: "Too Short!" }),
   email: z.email().max(255).toLowerCase(),
-  phone: z
-    .string()
-    .trim()
-    .min(7, { error: "Too Short!" })
-    .max(255, { error: "Too Long!" }),
-  address: z
-    .string({ error: "Address required string!" })
-    .trim()
-    .min(1, { error: "Too Short!" })
-    .max(255),
 });
 
 export const updateUserSchema = createUserSchema
