@@ -83,3 +83,8 @@ const getStatusCode = (err: unknown): number => {
 https://www.typescriptlang.org/tsconfig/#paths
 
 ![alt text](image-2.png)
+
+# 20-8: profiles table: .references()
+
+- https://orm.drizzle.team/docs/indexes-constraints#foreign-key
+- https://orm.drizzle.team/docs/indexes-constraints#unique
