@@ -1,4 +1,4 @@
-import { integer, pgTable } from "drizzle-orm/pg-core";
+import { integer, pgTable, text, varchar } from "drizzle-orm/pg-core";
 import { usersTable } from "./users";
 
 export const profileTable = pgTable("profiles", {
@@ -7,6 +7,8 @@ export const profileTable = pgTable("profiles", {
     .notNull()
     .unique()
     .references(() => usersTable.id, { onDelete: "cascade" }),
+  bio: text(),
+  avatarUrl: varchar("avatar_url", { length: 255 }),
 });
 
 // For select type
