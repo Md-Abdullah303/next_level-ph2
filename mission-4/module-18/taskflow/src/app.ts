@@ -1,7 +1,7 @@
 import cookieParser from "cookie-parser";
 import cors from "cors";
 import express, { NextFunction, type Request, type Response } from "express";
-import { userRouters } from "./modules/users/user.route";
+import { userRouters } from "@/modules/users/user.route";
 import { globalErrorHandler } from "./errors/globalErrorHandler";
 
 export const app = express();

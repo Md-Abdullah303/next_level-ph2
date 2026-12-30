@@ -77,3 +77,9 @@ const getStatusCode = (err: unknown): number => {
 
 ![alt text](image.png)
 ![alt text](image-1.png)
+
+# 20-7: The @/ alias
+
+https://www.typescriptlang.org/tsconfig/#paths
+
+![alt text](image-2.png)
