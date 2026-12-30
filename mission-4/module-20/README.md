@@ -88,3 +88,7 @@ https://www.typescriptlang.org/tsconfig/#paths
 
 - https://orm.drizzle.team/docs/indexes-constraints#foreign-key
 - https://orm.drizzle.team/docs/indexes-constraints#unique
+
+# 20-10: todos table: boolean and enum
+
+Make schema for todos
