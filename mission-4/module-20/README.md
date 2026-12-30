@@ -92,3 +92,7 @@ https://www.typescriptlang.org/tsconfig/#paths
 # 20-10: todos table: boolean and enum
 
 Make schema for todos
+
+# 20-11: todos table: dates and index
+
+todos table ar date : timestamp use kora dekhaise
